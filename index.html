@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Curated Luxury</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f0e8;--ink:#1a1714;--gold:#b8933a;--rust:#c4603c;--mist:#e8e2d8;--mid:#7a7166}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:auto}
+a,button,.product-card,.cat-card,.collection-block,.view-all,.cat-link,.breadcrumb span,.nav-links a,.logo,.filter-tab,.quick-add,.wishlist-btn,.remove-btn,.size-btn,.collection-btn{cursor:pointer}
+.announce{background:var(--ink);color:var(--cream);text-align:center;padding:10px 20px;font-size:11px;letter-spacing:.2em;font-weight:300}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(26,23,20,.12);position:sticky;top:0;background:var(--cream);z-index:100}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--ink);font-size:11px;letter-spacing:.18em;font-weight:400;text-transform:uppercase;position:relative;transition:color .3s;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:24px}
+.nav-actions button{background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);transition:color .3s;display:flex;align-items:center;gap:6px}
+.nav-actions button:hover{color:var(--gold)}
+.cart-count{background:var(--rust);color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.page{display:none}
+.page.active{display:block;animation:pageIn .4s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 64px}
+.hero-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,6vw,88px);font-weight:300;line-height:1.05;margin-bottom:28px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:14px;line-height:1.8;color:var(--mid);max-width:360px;margin-bottom:44px;font-weight:300}
+.hero-ctas{display:flex;gap:20px}
+.hero-right{overflow:hidden;background:var(--mist)}
+.hero-image-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100%;gap:3px}
+.hero-img-block{position:relative;overflow:hidden}
+.hero-img-block:first-child{grid-column:1/3}
+.hero-img-block img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.hero-img-block:hover img{transform:scale(1.04)}
+.hero-tag{position:absolute;bottom:16px;left:16px;background:var(--cream);padding:8px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.btn-primary{background:var(--ink);color:var(--cream);padding:16px 40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;transition:background .3s,transform .2s}
+.btn-primary:hover{background:var(--gold);transform:translateY(-1px)}
+.btn-ghost{background:none;border:1px solid var(--ink);color:var(--ink);padding:15px 36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.editorial-strip{overflow:hidden;padding:16px 0;background:var(--ink)}
+.scroll-track{display:flex;gap:48px;animation:scrollTrack 22s linear infinite;white-space:nowrap;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.7)}
+@keyframes scrollTrack{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.scroll-divider{color:var(--gold)}
+section{padding:80px 48px}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.section-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,56px);font-weight:300;line-height:1.1}
+.section-title em{font-style:italic}
+.view-all{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:color .3s,border-color .3s;cursor:pointer}
+.view-all:hover{color:var(--gold);border-color:var(--gold)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.product-card{position:relative;cursor:pointer}
+.product-image-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--mist);margin-bottom:16px}
+.product-image-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.product-card:hover .product-image-wrap img{transform:scale(1.06)}
+.product-badge{position:absolute;top:14px;left:14px;color:white;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;background:var(--rust)}
+.new-badge{background:var(--ink) !important}
+.wishlist-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;background:var(--cream);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:0;transition:opacity .3s}
+.product-card:hover .wishlist-btn,.wishlist-btn.active{opacity:1}
+.quick-add{position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--cream);border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:14px;transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
+.product-card:hover .quick-add{transform:translateY(0)}
+.quick-add:hover{background:var(--gold)}
+.product-category{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:8px;line-height:1.2}
+.product-price{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:300}
+.price-original{text-decoration:line-through;color:var(--mid);font-size:12px}
+.price-save{color:var(--rust);font-size:11px}
+.page-hero{background:var(--ink);color:var(--cream);padding:64px 48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.page-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);font-weight:300;line-height:1.05;margin-bottom:16px}
+.page-hero-title em{font-style:italic;color:var(--gold)}
+.page-hero-desc{font-size:14px;line-height:1.8;color:rgba(245,240,232,.7);font-weight:300;max-width:400px}
+.breadcrumb{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.4);margin-bottom:16px}
+.breadcrumb span{cursor:pointer;transition:color .3s}
+.breadcrumb span:hover{color:var(--gold)}
+.filter-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid rgba(26,23,20,.1);background:var(--cream);position:sticky;top:65px;z-index:50}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-tab{background:none;border:1px solid rgba(26,23,20,.2);color:var(--mid);font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:8px 18px;cursor:pointer;transition:all .3s}
+.filter-tab:hover,.filter-tab.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.results-count{font-size:11px;color:var(--mid);letter-spacing:.1em}
+.feature-banner{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--cream);overflow:hidden}
+.feature-content{padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.feature-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.feature-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,4vw,64px);font-weight:300;line-height:1.08;margin-bottom:24px}
+.feature-title em{font-style:italic;color:var(--gold)}
+.feature-desc{font-size:14px;line-height:1.8;color:rgba(245,240,232,.6);margin-bottom:40px;max-width:380px;font-weight:300}
+.btn-light{background:var(--cream);color:var(--ink);padding:16px 40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;align-self:flex-start;transition:background .3s}
+.btn-light:hover{background:var(--gold);color:white}
+.feature-img{overflow:hidden;min-height:420px}
+.feature-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.feature-img:hover img{transform:scale(1.04)}
+.categories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/5}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,23,20,.8) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.cat-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.cat-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cream);margin-bottom:16px}
+.cat-link{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);border-bottom:1px solid rgba(245,240,232,.4);padding-bottom:2px;align-self:flex-start;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;cursor:pointer}
+.cat-card:hover .cat-link{opacity:1;transform:translateY(0)}
+.testimonials{background:var(--mist)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.testimonial{padding:40px;background:var(--cream);border-left:2px solid var(--gold)}
+.stars{color:var(--gold);font-size:14px;margin-bottom:16px;letter-spacing:2px}
+.testimonial-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;line-height:1.6;margin-bottom:20px}
+.testimonial-author{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.newsletter{text-align:center;max-width:600px;margin:0 auto;padding:96px 48px}
+.newsletter-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:300;margin-bottom:16px}
+.newsletter-sub{font-size:14px;color:var(--mid);margin-bottom:36px;line-height:1.7;font-weight:300}
+.newsletter-form{display:flex;max-width:480px;margin:0 auto}
+.newsletter-input{flex:1;padding:16px 20px;font-family:'Jost',sans-serif;font-size:13px;border:1px solid rgba(26,23,20,.3);background:var(--cream);outline:none;color:var(--ink);transition:border-color .3s}
+.newsletter-input:focus{border-color:var(--gold)}
+.newsletter-input::placeholder{color:var(--mid)}
+.newsletter-btn{background:var(--ink);color:var(--cream);border:none;padding:16px 32px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s;white-space:nowrap}
+.newsletter-btn:hover{background:var(--gold)}
+.collections-hero{padding:80px 48px;text-align:center;border-bottom:1px solid rgba(26,23,20,.1)}
+.collections-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.collection-block{position:relative;overflow:hidden;cursor:pointer;min-height:340px}
+.collection-block img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.25,.46,.45,.94)}
+.collection-block:hover img{transform:scale(1.05)}
+.collection-info{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,23,20,.7) 0%,rgba(26,23,20,.1) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.collection-season{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.collection-name{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:300;color:white;margin-bottom:20px;line-height:1.1}
+.collection-btn{background:transparent;border:1px solid rgba(255,255,255,.5);color:white;padding:12px 28px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;align-self:flex-start}
+.collection-btn:hover{background:var(--gold);border-color:var(--gold)}
+.sale-banner{background:var(--rust);color:white;text-align:center;padding:48px}
+.sale-banner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,96px);font-weight:300}
+.sale-timer{display:flex;justify-content:center;gap:32px;margin-top:32px}
+.timer-block{text-align:center}
+.timer-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;line-height:1;display:block}
+.timer-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:4px;display:block}
+.modal-overlay{position:fixed;inset:0;background:rgba(26,23,20,.6);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);background:var(--cream);width:90%;max-width:900px;max-height:90vh;overflow-y:auto;z-index:201;opacity:0;transition:opacity .3s,transform .3s}
+.modal.open{opacity:1;transform:translate(-50%,-50%)}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr}
+.modal-img{aspect-ratio:3/4;overflow:hidden}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-details{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--mid);transition:color .3s;z-index:10}
+.modal-close:hover{color:var(--ink)}
+.modal-category{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;margin-bottom:16px;line-height:1.2}
+.modal-price{font-size:22px;margin-bottom:24px;font-weight:300}
+.modal-desc{font-size:13px;line-height:1.8;color:var(--mid);margin-bottom:28px;font-weight:300}
+.size-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.size-grid{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.size-btn{border:1px solid rgba(26,23,20,.3);background:none;min-width:44px;height:44px;padding:0 10px;font-family:'Jost',sans-serif;font-size:12px;cursor:pointer;transition:all .3s;color:var(--ink)}
+.size-btn:hover,.size-btn.selected{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.modal-add-btn{width:100%;background:var(--ink);color:var(--cream);border:none;padding:18px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-bottom:12px}
+.modal-add-btn:hover{background:var(--gold)}
+.modal-wish-btn{width:100%;background:none;border:1px solid rgba(26,23,20,.3);color:var(--ink);padding:15px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.modal-wish-btn:hover{border-color:var(--gold);color:var(--gold)}
+.cart-overlay{position:fixed;inset:0;background:rgba(26,23,20,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .4s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:0;width:420px;height:100vh;background:var(--cream);z-index:301;transform:translateX(100%);transition:transform .45s cubic-bezier(.25,.46,.45,.94);display:flex;flex-direction:column}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:28px 32px;border-bottom:1px solid rgba(26,23,20,.1);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400}
+.cart-close{background:none;border:none;cursor:pointer;font-size:22px;color:var(--mid);transition:color .3s}
+.cart-close:hover{color:var(--ink)}
+.cart-items{flex:1;overflow-y:auto;padding:24px 32px}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(26,23,20,.08);animation:slideIn .3s}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-img img{width:80px;height:107px;object-fit:cover}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:4px}
+.cart-item-meta{font-size:11px;color:var(--mid)}
+.cart-item-price{font-size:14px;text-align:right}
+.remove-btn{display:block;background:none;border:none;cursor:pointer;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-top:6px;padding:0;transition:color .3s}
+.remove-btn:hover{color:var(--rust)}
+.cart-footer{padding:24px 32px 32px;border-top:1px solid rgba(26,23,20,.1)}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:20px}
+.cart-subtotal span:first-child{letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--mid)}
+.cart-subtotal span:last-child{font-family:'Cormorant Garamond',serif;font-size:22px}
+.checkout-btn{width:100%;background:var(--ink);color:var(--cream);border:none;padding:18px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-bottom:12px}
+.checkout-btn:hover{background:var(--gold)}
+.cart-note{text-align:center;font-size:11px;color:var(--mid)}
+.empty-cart{text-align:center;padding:60px 32px;color:var(--mid)}
+.empty-cart-icon{font-size:48px;margin-bottom:16px}
+.empty-cart h4{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--ink);margin-bottom:8px}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);padding:14px 28px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;z-index:500;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--ink);color:var(--cream);padding:64px 48px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand .logo{color:var(--cream);display:block;margin-bottom:20px}
+.footer-tagline{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(245,240,232,.5);line-height:1.6;max-width:260px}
+.footer-col h4{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:12px}
+.footer-col a{color:rgba(245,240,232,.5);text-decoration:none;font-size:13px;font-weight:300;transition:color .3s;cursor:pointer}
+.footer-col a:hover{color:var(--cream)}
+.footer-bottom{border-top:1px solid rgba(245,240,232,.1);padding-top:28px;display:flex;justify-content:space-between;font-size:11px;color:rgba(245,240,232,.3)}
+@media(max-width:1024px){.product-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:18px 24px}.nav-links{display:none}section{padding:48px 20px}.hero{grid-template-columns:1fr}.hero-right{display:none}.hero-left{padding:48px 24px}.categories-grid{grid-template-columns:1fr}.testimonial-grid{grid-template-columns:1fr}.feature-banner{grid-template-columns:1fr}.feature-img{display:none}.cart-sidebar{width:100%}.modal-inner{grid-template-columns:1fr}.page-hero{grid-template-columns:1fr;padding:48px 24px}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Selection</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartTotal">$0</span></div>
+    <button class="checkout-btn" onclick="showToast('Redirecting to checkout...')">Proceed to Checkout</button>
+    <div class="cart-note">Complimentary shipping on orders over $200</div>
+  </div>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-inner">
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-details">
+      <p class="modal-category" id="modalCat"></p>
+      <h2 class="modal-name" id="modalName"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <p class="size-label">Select Size</p>
+      <div class="size-grid" id="sizeGrid"></div>
+      <button class="modal-add-btn" id="modalAddBtn">Add to Cart</button>
+      <button class="modal-wish-btn" id="modalWishBtn">Save to Wishlist ♡</button>
+    </div>
+  </div>
+</div>
+<div class="announce">Complimentary shipping on orders over $200 &nbsp;✦&nbsp; Spring Collection 2026 — Now Live</div>
+<nav>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="navigate('women');return false" data-page="women">Women</a></li>
+    <li><a href="#" onclick="navigate('men');return false" data-page="men">Men</a></li>
+    <li><a href="#" onclick="navigate('collections');return false" data-page="collections">Collections</a></li>
+    <li><a href="#" onclick="navigate('sale');return false" data-page="sale">Sale</a></li>
+  </ul>
+  <a href="#" class="logo" onclick="navigate('home');return false">Maison</a>
+  <div class="nav-actions">
+    <button onclick="void(0)">Search</button>
+    <button onclick="openCart()">Cart <span class="cart-count" id="cartCountBadge">0</span></button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Spring Collection 2026</p>
+      <h1 class="hero-title">Dressed in <em>quiet</em> luxury</h1>
+      <p class="hero-desc">Pieces designed to endure. Crafted from the finest natural materials by artisans who've spent lifetimes mastering their craft.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="navigate('women')">Shop Women</button>
+        <button class="btn-ghost" onclick="navigate('collections')">Collections</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-grid">
+        <div class="hero-img-block"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Spring"><span class="hero-tag">New Arrivals</span></div>
+        <div class="hero-img-block"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Fashion"></div>
+        <div class="hero-img-block"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Style"></div>
+      </div>
+    </div>
+  </div>
+  <div class="editorial-strip">
+    <div class="scroll-track">
+      <span>Free Returns</span><span class="scroll-divider">✦</span><span>Sustainable Materials</span><span class="scroll-divider">✦</span><span>Artisan Crafted</span><span class="scroll-divider">✦</span><span>Lifetime Guarantee</span><span class="scroll-divider">✦</span><span>Worldwide Shipping</span><span class="scroll-divider">✦</span><span>Carbon Neutral</span><span class="scroll-divider">✦</span><span>Free Returns</span><span class="scroll-divider">✦</span><span>Sustainable Materials</span><span class="scroll-divider">✦</span><span>Artisan Crafted</span><span class="scroll-divider">✦</span><span>Lifetime Guarantee</span><span class="scroll-divider">✦</span><span>Worldwide Shipping</span><span class="scroll-divider">✦</span><span>Carbon Neutral</span><span class="scroll-divider">✦</span>
+    </div>
+  </div>
+  <section>
+    <div class="section-header">
+      <div><p class="section-eyebrow">Curated Selection</p><h2 class="section-title">Featured <em>Pieces</em></h2></div>
+      <a href="#" class="view-all" onclick="navigate('women');return false">View All</a>
+    </div>
+    <div class="product-grid" id="home-featured-grid"></div>
+  </section>
+  <div class="feature-banner">
+    <div class="feature-content">
+      <p class="feature-eyebrow">The Men's Edit</p>
+      <h2 class="feature-title">Refined <em>essentials</em></h2>
+      <p class="feature-desc">Wardrobe foundations built from the most enduring natural fibres. Every piece made to outlast trends.</p>
+      <button class="btn-light" onclick="navigate('men')">Shop Men</button>
+    </div>
+    <div class="feature-img"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80" alt="Men's fashion"></div>
+  </div>
+  <section>
+    <div class="section-header"><div><p class="section-eyebrow">Explore</p><h2 class="section-title">Shop by <em>Category</em></h2></div></div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="navigate('women')"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Women"><div class="cat-overlay"><span class="cat-label">Collection</span><h3 class="cat-title">Women</h3><span class="cat-link">Explore →</span></div></div>
+      <div class="cat-card" onclick="navigate('men')"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men"><div class="cat-overlay"><span class="cat-label">Collection</span><h3 class="cat-title">Men</h3><span class="cat-link">Explore →</span></div></div>
+      <div class="cat-card" onclick="navigate('collections')"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="Collections"><div class="cat-overlay"><span class="cat-label">Collection</span><h3 class="cat-title">Collections</h3><span class="cat-link">Explore →</span></div></div>
+    </div>
+  </section>
+  <section class="testimonials">
+    <div class="section-header" style="flex-direction:column;align-items:center"><p class="section-eyebrow">Client Stories</p><h2 class="section-title">Worn & <em>Loved</em></h2></div>
+    <div class="testimonial-grid">
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">"The quality is unlike anything I've owned. Five years later, it still looks brand new."</p><span class="testimonial-author">— Camille D., Paris</span></div>
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">"Maison understands that true luxury isn't loud. Every detail is considered, perfect."</p><span class="testimonial-author">— James R., London</span></div>
+      <div class="testimonial"><div class="stars">★★★★★</div><p class="testimonial-text">"I bought a coat as an investment. It became the piece I reach for every single day."</p><span class="testimonial-author">— Yuki S., Tokyo</span></div>
+    </div>
+  </section>
+  <section style="padding:0"><div class="newsletter"><p class="section-eyebrow">Stay Informed</p><h2 class="newsletter-title">Join the <em style="font-family:'Cormorant Garamond',serif;font-style:italic">inner</em> circle</h2><p class="newsletter-sub">Be first to know about new collections, exclusive events, and the stories behind our craft.</p><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email address"><button class="newsletter-btn" onclick="showToast('Thank you for subscribing!')">Subscribe</button></div></div></section>
+  <footer><div class="footer-grid"><div class="footer-brand"><a href="#" class="logo" onclick="navigate('home');return false">Maison</a><p class="footer-tagline">"In pursuit of the extraordinary, made for the everyday."</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#" onclick="navigate('women');return false">Women</a></li><li><a href="#" onclick="navigate('men');return false">Men</a></li><li><a href="#" onclick="navigate('collections');return false">Collections</a></li><li><a href="#" onclick="navigate('sale');return false">Sale</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h4>Support</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Maison. All rights reserved.</span><span>Privacy · Terms</span></div></footer>
+</div>
+
+<!-- WOMEN PAGE -->
+<div class="page" id="page-women">
+  <div class="page-hero">
+    <div><p class="breadcrumb"><span onclick="navigate('home')">Home</span> / Women</p><h1 class="page-hero-title">Women's <em>Edit</em></h1><p class="page-hero-desc">Effortless femininity. Pieces that move with you from morning to evening.</p></div>
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Women" style="width:100%;height:300px;object-fit:cover">
+  </div>
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterWomen('all',this)">All</button>
+      <button class="filter-tab" onclick="filterWomen('Dresses',this)">Dresses</button>
+      <button class="filter-tab" onclick="filterWomen('Knitwear',this)">Knitwear</button>
+      <button class="filter-tab" onclick="filterWomen('Outerwear',this)">Outerwear</button>
+      <button class="filter-tab" onclick="filterWomen('Trousers',this)">Trousers</button>
+    </div>
+    <span class="results-count" id="women-count"></span>
+  </div>
+  <section><div class="product-grid" id="women-grid"></div></section>
+  <footer><div class="footer-grid"><div class="footer-brand"><a href="#" class="logo" onclick="navigate('home');return false">Maison</a><p class="footer-tagline">"In pursuit of the extraordinary."</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#" onclick="navigate('women');return false">Women</a></li><li><a href="#" onclick="navigate('men');return false">Men</a></li><li><a href="#" onclick="navigate('sale');return false">Sale</a></li></ul></div><div class="footer-col"><h4>Support</h4><ul><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Sustainability</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Maison.</span><span>Privacy · Terms</span></div></footer>
+</div>
+
+<!-- MEN PAGE -->
+<div class="page" id="page-men">
+  <div class="page-hero">
+    <div><p class="breadcrumb"><span onclick="navigate('home')">Home</span> / Men</p><h1 class="page-hero-title">Men's <em>Edit</em></h1><p class="page-hero-desc">Refined essentials built on structure, quality and quiet confidence.</p></div>
+    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=700&q=80" alt="Men" style="width:100%;height:300px;object-fit:cover">
+  </div>
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterMen('all',this)">All</button>
+      <button class="filter-tab" onclick="filterMen('Shirts',this)">Shirts</button>
+      <button class="filter-tab" onclick="filterMen('Knitwear',this)">Knitwear</button>
+      <button class="filter-tab" onclick="filterMen('Outerwear',this)">Outerwear</button>
+      <button class="filter-tab" onclick="filterMen('Trousers',this)">Trousers</button>
+    </div>
+    <span class="results-count" id="men-count"></span>
+  </div>
+  <section><div class="product-grid" id="men-grid"></div></section>
+  <footer><div class="footer-grid"><div class="footer-brand"><a href="#" class="logo" onclick="navigate('home');return false">Maison</a><p class="footer-tagline">"In pursuit of the extraordinary."</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#" onclick="navigate('women');return false">Women</a></li><li><a href="#" onclick="navigate('men');return false">Men</a></li><li><a href="#" onclick="navigate('sale');return false">Sale</a></li></ul></div><div class="footer-col"><h4>Support</h4><ul><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Sustainability</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Maison.</span><span>Privacy · Terms</span></div></footer>
+</div>
+
+<!-- COLLECTIONS PAGE -->
+<div class="page" id="page-collections">
+  <div class="collections-hero">
+    <p class="section-eyebrow">Our Seasons</p>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;margin-bottom:16px">The <em style="font-style:italic;color:var(--gold)">Collections</em></h1>
+    <p style="color:var(--mid);font-size:15px;max-width:520px;margin:0 auto;line-height:1.8;font-weight:300">Each collection is a chapter. Stories told through fabric, cut, and the slow craft of making something that endures.</p>
+  </div>
+  <div class="collections-grid" style="margin-bottom:3px">
+    <div class="collection-block" style="min-height:500px" onclick="navigate('women')"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80" alt="SS26"><div class="collection-info"><span class="collection-season">Spring / Summer 2026</span><h2 class="collection-name">Lumière</h2><button class="collection-btn">Explore Collection</button></div></div>
+    <div class="collection-block" style="min-height:500px" onclick="navigate('men')"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80" alt="Men"><div class="collection-info"><span class="collection-season">Men · Spring 2026</span><h2 class="collection-name">Foundation</h2><button class="collection-btn">Explore Collection</button></div></div>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-block" onclick="navigate('women')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="Resort"><div class="collection-info"><span class="collection-season">Resort 2026</span><h2 class="collection-name" style="font-size:clamp(24px,3vw,42px)">Voyage</h2><button class="collection-btn">Explore</button></div></div>
+    <div class="collection-block" onclick="navigate('sale')"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80" alt="Archive"><div class="collection-info"><span class="collection-season">Archive Sale</span><h2 class="collection-name" style="font-size:clamp(24px,3vw,42px)">Past Seasons</h2><button class="collection-btn">Shop Sale</button></div></div>
+  </div>
+  <section>
+    <div class="section-header"><div><p class="section-eyebrow">Highlights</p><h2 class="section-title">Collection <em>Picks</em></h2></div></div>
+    <div class="product-grid" id="collections-grid"></div>
+  </section>
+  <footer><div class="footer-grid"><div class="footer-brand"><a href="#" class="logo" onclick="navigate('home');return false">Maison</a><p class="footer-tagline">"In pursuit of the extraordinary."</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#" onclick="navigate('women');return false">Women</a></li><li><a href="#" onclick="navigate('men');return false">Men</a></li><li><a href="#" onclick="navigate('sale');return false">Sale</a></li></ul></div><div class="footer-col"><h4>Support</h4><ul><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Sustainability</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Maison.</span><span>Privacy · Terms</span></div></footer>
+</div>
+
+<!-- SALE PAGE -->
+<div class="page" id="page-sale">
+  <div class="sale-banner">
+    <h1>Up to 50% Off</h1>
+    <p style="font-size:13px;letter-spacing:.25em;text-transform:uppercase;opacity:.8;margin-top:8px">Archive Sale — Limited Time</p>
+    <div class="sale-timer">
+      <div class="timer-block"><span class="timer-num" id="t-days">02</span><span class="timer-label">Days</span></div>
+      <div class="timer-block"><span class="timer-num" id="t-hours">14</span><span class="timer-label">Hours</span></div>
+      <div class="timer-block"><span class="timer-num" id="t-mins">38</span><span class="timer-label">Mins</span></div>
+      <div class="timer-block"><span class="timer-num" id="t-secs">00</span><span class="timer-label">Secs</span></div>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterSale('all',this)">All Sale</button>
+      <button class="filter-tab" onclick="filterSale('Women',this)">Women</button>
+      <button class="filter-tab" onclick="filterSale('Men',this)">Men</button>
+    </div>
+    <span class="results-count" id="sale-count"></span>
+  </div>
+  <section><div class="product-grid" id="sale-grid"></div></section>
+  <footer><div class="footer-grid"><div class="footer-brand"><a href="#" class="logo" onclick="navigate('home');return false">Maison</a><p class="footer-tagline">"In pursuit of the extraordinary."</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#" onclick="navigate('women');return false">Women</a></li><li><a href="#" onclick="navigate('men');return false">Men</a></li><li><a href="#" onclick="navigate('collections');return false">Collections</a></li></ul></div><div class="footer-col"><h4>Support</h4><ul><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="#">Our Story</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Maison.</span><span>Privacy · Terms</span></div></footer>
+</div>
+
+<script>
+const allProducts=[
+  {id:1,name:"Silk Bias Cut Dress",category:"Dresses",gender:"Women",price:680,originalPrice:null,badge:"New",img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80",desc:"Draped in 100% silk charmeuse, this bias-cut dress moves effortlessly with the body.",sizes:["XS","S","M","L","XL"]},
+  {id:2,name:"Cashmere Wrap Coat",category:"Outerwear",gender:"Women",price:1400,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80",desc:"Double-faced cashmere wrap coat with a flowing silhouette and structured shoulders.",sizes:["XS","S","M","L"]},
+  {id:3,name:"Wide-Leg Linen Trousers",category:"Trousers",gender:"Women",price:380,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",desc:"Relaxed wide-leg cut in Belgian linen. Natural breathability and enduring style.",sizes:["XS","S","M","L","XL"]},
+  {id:4,name:"Merino Turtleneck",category:"Knitwear",gender:"Women",price:290,originalPrice:null,badge:"Bestseller",img:"https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=80",desc:"Extra-fine merino in a relaxed ribbed silhouette. Incredibly soft against the skin.",sizes:["XS","S","M","L","XL"]},
+  {id:5,name:"Slip Midi Dress",category:"Dresses",gender:"Women",price:520,originalPrice:null,badge:"New",img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80",desc:"Minimalist slip dress in washed silk. Wear alone or layer under a blazer.",sizes:["XS","S","M","L"]},
+  {id:6,name:"Alpaca Blend Cardigan",category:"Knitwear",gender:"Women",price:460,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=600&q=80",desc:"Luxuriously soft alpaca and silk blend cardigan with a relaxed, oversized fit.",sizes:["XS","S","M","L","XL"]},
+  {id:7,name:"Tailored Blazer",category:"Outerwear",gender:"Women",price:890,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=80",desc:"Sharply tailored wool crepe blazer. The ultimate power piece reimagined for modern femininity.",sizes:["XS","S","M","L"]},
+  {id:8,name:"Pleated Midi Skirt",category:"Trousers",gender:"Women",price:340,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=80",desc:"Fluid pleated midi skirt in whisper-weight crepe. Effortlessly elegant from day to evening.",sizes:["XS","S","M","L","XL"]},
+  {id:9,name:"Linen Overshirt",category:"Shirts",gender:"Men",price:320,originalPrice:null,badge:"New",img:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80",desc:"Relaxed linen overshirt in a boxy cut. Perfectly weighted for the transition between seasons.",sizes:["S","M","L","XL","XXL"]},
+  {id:10,name:"Merino Crew Neck",category:"Knitwear",gender:"Men",price:260,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80",desc:"Classic crew neck knit in fine merino wool. A wardrobe staple that improves with age.",sizes:["S","M","L","XL","XXL"]},
+  {id:11,name:"Wool Overcoat",category:"Outerwear",gender:"Men",price:1600,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80",desc:"Double-breasted overcoat in heavyweight Italian wool. The investment piece for every winter.",sizes:["S","M","L","XL"]},
+  {id:12,name:"Tailored Chinos",category:"Trousers",gender:"Men",price:340,originalPrice:null,badge:"Bestseller",img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80",desc:"Slim-tapered chinos in cotton-linen blend. Dressy enough for the office, relaxed for weekends.",sizes:["28","30","32","34","36"]},
+  {id:13,name:"Oxford Dress Shirt",category:"Shirts",gender:"Men",price:280,originalPrice:null,badge:null,img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80",desc:"Crisp Oxford weave shirt in long-staple Egyptian cotton. A masterclass in refined simplicity.",sizes:["S","M","L","XL","XXL"]},
+  {id:14,name:"Cashmere Polo",category:"Knitwear",gender:"Men",price:420,originalPrice:null,badge:"New",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",desc:"Two-ply cashmere polo. The perfect balance of comfort and elegance.",sizes:["S","M","L","XL"]},
+  {id:15,name:"Silk Wrap Blouse",category:"Dresses",gender:"Women",price:240,originalPrice:480,badge:"50% Off",img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",desc:"Archive sale: Pure silk wrap blouse from the Autumn/Winter collection.",sizes:["XS","S","M","L","XL"]},
+  {id:16,name:"Wool Blazer — Archive",category:"Outerwear",gender:"Women",price:445,originalPrice:890,badge:"50% Off",img:"https://images.unsplash.com/photo-1580657018950-c7f7d99f1e35?w=600&q=80",desc:"Structured wool blazer from SS2025 archive. Classic shape, enduring quality.",sizes:["XS","S","M","L"]},
+  {id:17,name:"Cotton Knit Sweater",category:"Knitwear",gender:"Men",price:130,originalPrice:260,badge:"50% Off",img:"https://images.unsplash.com/photo-1602810316693-3667c854239a?w=600&q=80",desc:"Lightweight cotton knit from last season. Classic shape, timeless appeal.",sizes:["S","M","L","XL"]},
+  {id:18,name:"Linen Trousers — Archive",category:"Trousers",gender:"Men",price:170,originalPrice:340,badge:"50% Off",img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80",desc:"Archive linen trousers from SS2025. Relaxed fit, pure linen.",sizes:["30","32","34","36"]},
+];
+
+let cart=[],wishlist=new Set(),selectedSize=null,activeProduct=null;
+const saleEnd=Date.now()+2*24*3600000+14*3600000;
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='home')renderHomeGrid();
+  else if(page==='women')renderWomen('all');
+  else if(page==='men')renderMen('all');
+  else if(page==='collections')renderCollections();
+  else if(page==='sale')renderSale('all');
+}
+
+function card(p){
+  const w=wishlist.has(p.id);
+  const disc=p.originalPrice?Math.round((1-p.price/p.originalPrice)*100):0;
+  return `<div class="product-card" onclick="openModal(${p.id})">
+    <div class="product-image-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      ${p.badge?`<span class="product-badge ${p.originalPrice?'':'new-badge'}">${p.badge}</span>`:''}
+      <button class="wishlist-btn ${w?'active':''}" id="wish-${p.id}" onclick="toggleWish(event,${p.id})">${w?'♥':'♡'}</button>
+      <button class="quick-add" onclick="openModal(${p.id})">View & Add</button>
+    </div>
+    <div>
+      <p class="product-category">${p.category}</p>
+      <h3 class="product-name">${p.name}</h3>
+      <div class="product-price">
+        <span>$${p.price.toLocaleString()}</span>
+        ${p.originalPrice?`<span class="price-original">$${p.originalPrice.toLocaleString()}</span><span class="price-save">−${disc}%</span>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomeGrid(){document.getElementById('home-featured-grid').innerHTML=allProducts.slice(0,4).map(card).join('')}
+function renderWomen(cat){const src=allProducts.filter(p=>p.gender==='Women');const f=cat==='all'?src:src.filter(p=>p.category===cat);document.getElementById('women-grid').innerHTML=f.map(card).join('');document.getElementById('women-count').textContent=f.length+' items'}
+function renderMen(cat){const src=allProducts.filter(p=>p.gender==='Men');const f=cat==='all'?src:src.filter(p=>p.category===cat);document.getElementById('men-grid').innerHTML=f.map(card).join('');document.getElementById('men-count').textContent=f.length+' items'}
+function renderCollections(){const picks=[allProducts[0],allProducts[4],allProducts[8],allProducts[11]];document.getElementById('collections-grid').innerHTML=picks.map(card).join('')}
+function renderSale(filter){const src=allProducts.filter(p=>p.originalPrice!==null);const f=filter==='all'?src:src.filter(p=>p.gender===filter);document.getElementById('sale-grid').innerHTML=f.map(card).join('');document.getElementById('sale-count').textContent=f.length+' items on sale'}
+
+function filterWomen(cat,btn){setActive(btn);renderWomen(cat)}
+function filterMen(cat,btn){setActive(btn);renderMen(cat)}
+function filterSale(cat,btn){setActive(btn);renderSale(cat)}
+function setActive(btn){btn.closest('.filter-tabs').querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+function openModal(id){
+  const p=allProducts.find(x=>x.id===id);
+  activeProduct=p;selectedSize=null;
+  document.getElementById('modalImg').src=p.img;
+  document.getElementById('modalCat').textContent=p.category+' — '+p.gender;
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalPrice').innerHTML=p.originalPrice?`<span style="color:var(--rust)">$${p.price.toLocaleString()}</span> <span style="text-decoration:line-through;color:var(--mid);font-size:16px">$${p.originalPrice.toLocaleString()}</span>`:`$${p.price.toLocaleString()}`;
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('sizeGrid').innerHTML=p.sizes.map(s=>`<button class="size-btn" onclick="selectSize('${s}',this)">${s}</button>`).join('');
+  document.getElementById('modalAddBtn').onclick=()=>{if(!selectedSize){showToast('Please select a size');return;}addToCart(p.id,selectedSize);closeModal()};
+  const wb=document.getElementById('modalWishBtn');
+  wb.textContent=wishlist.has(p.id)?'Saved to Wishlist ♥':'Save to Wishlist ♡';
+  wb.onclick=()=>{toggleWish(null,p.id);wb.textContent=wishlist.has(p.id)?'Saved to Wishlist ♥':'Save to Wishlist ♡'};
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('productModal').classList.add('open');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.getElementById('productModal').classList.remove('open')}
+function selectSize(s,btn){document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selectedSize=s}
+
+function addToCart(id,size){
+  const p=allProducts.find(x=>x.id===id);
+  const key=`${id}-${size}`;
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty++;else cart.push({...p,key,size,qty:1});
+  updateCart();showToast(p.name+' added');openCart();
+}
+function removeFromCart(key){cart=cart.filter(c=>c.key!==key);updateCart()}
+function updateCart(){
+  const count=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cartCountBadge').textContent=count;
+  document.getElementById('cartTotal').textContent='$'+cart.reduce((a,c)=>a+c.price*c.qty,0).toLocaleString();
+  const el=document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML=`<div class="empty-cart"><div class="empty-cart-icon">○</div><h4>Your cart is empty</h4><p>Add pieces to begin your collection</p></div>`;return}
+  el.innerHTML=cart.map(item=>`<div class="cart-item"><div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div><div><div class="cart-item-name">${item.name}</div><div class="cart-item-meta">${item.size} · Qty ${item.qty}</div><button class="remove-btn" onclick="removeFromCart('${item.key}')">Remove</button></div><div class="cart-item-price">$${(item.price*item.qty).toLocaleString()}</div></div>`).join('');
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartSidebar').classList.add('open')}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartSidebar').classList.remove('open')}
+
+function toggleWish(e,id){
+  if(e)e.stopPropagation();
+  const btn=document.getElementById('wish-'+id);
+  if(wishlist.has(id)){wishlist.delete(id);if(btn){btn.textContent='♡';btn.classList.remove('active')}}
+  else{wishlist.add(id);if(btn){btn.textContent='♥';btn.classList.add('active')}showToast('Saved to wishlist')}
+}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+
+function tick(){
+  const diff=Math.max(0,saleEnd-Date.now());
+  const pad=n=>String(n).padStart(2,'0');
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=pad(v)};
+  set('t-days',Math.floor(diff/86400000));set('t-hours',Math.floor(diff%86400000/3600000));set('t-mins',Math.floor(diff%3600000/60000));set('t-secs',Math.floor(diff%60000/1000));
+}
+setInterval(tick,1000);tick();
+
+renderHomeGrid();
+updateCart();
+</script>
+</body>
+</html>
